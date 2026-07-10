@@ -1,0 +1,42 @@
+name: SiloMusic Portal CI Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9 # Matches pnpm setup version
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Linter Audit
+        run: pnpm lint
+
+      - name: TypeScript Compile Check
+        run: npx tsc --noEmit
+
+      - name: Next.js Production Build
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_API_BASE_URL: https://api.silomusic.com
+          NEXT_PUBLIC_PORTAL_NAME: SiloMusic
+          NEXT_PUBLIC_SUPPORT_URL: https://support.silomusic.com

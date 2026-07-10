@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SiloMusic Developer Portal
+
+Official client developer portal and API access console for the **SiloMusic Audio Engine and Catalogue API**.
+
+This repository contains only the Next.js React frontend application, designed to integrate with the production-ready SiloMusic API backend.
+
+## Tech Stack
+
+* **Core**: Next.js 16 (App Router), React 19, TypeScript
+* **Styling**: Tailwind CSS 4, Tailwind post-css configs
+* **Data Fetching**: `@tanstack/react-query` (React Query)
+* **Form Validation**: `react-hook-form` + `zod`
+* **Icons**: `lucide-react`
+* **Animations**: `framer-motion`
+* **Build tool**: `pnpm`
+
+## Key Capabilities
+
+* **Interactive Sandbox API Playground**: Live REST endpoints queries execution containing latency computations and mock adapters.
+* **API Credentials Lifecycle**: Key generation, reveal/hide secret tokens, permanent deletion, and quota checks.
+* **Localization Settings**: Customize preferred timezone, system languages, default documentation wrappers, and manage active browser login sessions.
+* **Telemetry Monitoring Abstraction**: Edge-ready wrapper prepped to attach Sentry, PostHog, and Google Analytics.
+* **Edge Optimized**: Lightweight builds with zero Node server requirements, fully compatible with **Cloudflare Pages (Free)**.
 
 ## Getting Started
 
-First, run the development server:
-
+### Installation
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Install dependencies
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Development Server
+```bash
+pnpm dev
+```
+Open [http://localhost:3000](http://localhost:3000) to view the portal.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Code Quality Audits
+```bash
+# Run ESLint validation checks
+pnpm lint
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Run TypeScript compile validation
+npx tsc --noEmit
+```
 
-## Learn More
+### Production Bundling
+```bash
+pnpm build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Documentation Indices
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* [Cloudflare Pages Deployment Configs](CLOUDFLARE.md)
+* [Production Deployment Walkthrough](DEPLOYMENT.md)
+* [Environment Configuration Index](ENVIRONMENT.md)
+* [Contributing Rules](CONTRIBUTING.md)

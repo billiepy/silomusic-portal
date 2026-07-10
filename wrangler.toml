@@ -1,0 +1,14 @@
+# wrangler.toml - Cloudflare Pages configuration for SiloMusic Developer Portal
+name = "silomusic-portal"
+compatibility_date = "2026-07-10"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+NEXT_PUBLIC_API_BASE_URL = "https://api.silomusic.com"
+NEXT_PUBLIC_PORTAL_NAME = "SiloMusic"
+NEXT_PUBLIC_SUPPORT_URL = "https://support.silomusic.com"
+
+[env.production.vars]
+NEXT_PUBLIC_API_BASE_URL = "https://api.silomusic.com"
+NEXT_PUBLIC_PORTAL_NAME = "SiloMusic"
+NEXT_PUBLIC_SUPPORT_URL = "https://support.silomusic.com"
